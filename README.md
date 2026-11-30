@@ -56,8 +56,8 @@ cmake --build . --config Release
 |                                   | Left Click on Window Corners   | Drag to resize                |
 | Text Input Widgets                | Type while focused             | Add characters                |
 |                                   | Backspace                      | Remove characters             |
-|                                   | Enter                          | Confirm input / finish typing |
-| Large Text Input Widgets(command) | Enter                          | Confirm input / finish typing |
+|                                   | Enter/Click anywere            | Confirm input / finish typing |
+| Large Text Input Widgets(command) | Enter/Click anywere            | Confirm input / finish typing |
 |                                   | H                              | Move left                     |
 |                                   | J                              | Move down                     |
 |                                   | K                              | Move up                       |
@@ -66,6 +66,7 @@ cmake --build . --config Release
 |                                   | Enter                          | New line                      |
 |                                   | Backspace                      | Remove characters             |
 |                                   | Escape                         | Command mode                  |
+| Large Text Input Widgets(command) | Click anywere                  | finish typing                 |
 | Large Text Input Widgets          | Enter                          | Confirm input / finish typing |
 | Scrollable Widgets                | Space                          | Scroll down                   |
 |                                   | Tab                            | Scroll up                     |
