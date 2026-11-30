@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.21)
 project(LITW VERSION 2.0.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -34,9 +34,13 @@ else()
     find_package(Threads REQUIRED)
     target_link_libraries(LITW PUBLIC Threads::Threads)
 endif()
-add_executable(LITWDemo Demo/MainDemo.cpp)
-target_link_libraries(LITWDemo PRIVATE LITW)
+option(LITW_BUILD_DEMO "Build the LITW demo executable" ${PROJECT_IS_TOP_LEVEL})
+if(LITW_BUILD_DEMO)
+    add_executable(LITWDemo Demo/MainDemo.cpp)
+    target_link_libraries(LITWDemo PRIVATE LITW)
+endif()
 include(GNUInstallDirs)
+include(CMakePackageConfigHelpers)
 install(TARGETS LITW
     EXPORT LITWTargets
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
@@ -51,6 +55,16 @@ install(EXPORT LITWTargets
     NAMESPACE LITW::
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/LITW
 )
-install(FILES cmake/LITWConfig.cmake
+write_basic_package_version_file(
+    "${CMAKE_CURRENT_BINARY_DIR}/LITWConfigVersion.cmake"
+    VERSION ${PROJECT_VERSION}
+    COMPATIBILITY SameMajorVersion
+)
+install(FILES
+    cmake/LITWConfig.cmake
+    "${CMAKE_CURRENT_BINARY_DIR}/LITWConfigVersion.cmake"
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/LITW
 )
+
+set(CPACK_PACKAGE_VENDOR "LITW")
+include(CPack)
