@@ -27,8 +27,8 @@ namespace litw {
         this->focusable = true;
     }
     int Button::GetWidth() const {
-        if (!brackets) return (int)label.length() + 4;
-        else return (int)label.length() + 2;
+        if (!brackets) return static_cast<int>(label.length());
+        else return static_cast<int>(label.length()) + 2;
     }
     int Button::GetHeight() const {
         return 1;

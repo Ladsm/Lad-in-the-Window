@@ -9,9 +9,6 @@ int main() {
     //adds a label widget at width 2 and height 2.
     wm.AddWindow(win); //adds window to window vector.
     wm.Run(); // runs the window manager loop(main loop).
-    wm.exit(1);
-    /*  exit 1 because it would not normaly exit like this. 
-        It would only exits with F12, that just exits, not break the run loop. */
     return 0;
 }
 

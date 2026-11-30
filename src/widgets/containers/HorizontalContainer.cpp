@@ -46,7 +46,7 @@ namespace litw {
     }
 
     Widget* HorizontalContainer::GetActiveWidget() {
-        if (internalFocus >= 0 && internalFocus < static_cast<int>(children.size())) {
+        if (internalFocus >= 0 && internalFocus <static_cast<int>(children.size())) {
             return children[internalFocus]->GetActiveWidget();
         }
         return this;

@@ -25,6 +25,9 @@ namespace litw {
         if (!parent) return;
         int currentWidth = parent->width - 4;
         int key = readKey();
+        if (key == mouse_exiter_raw_code) {
+            isWriting = false;
+        }
         if (key == 13) {
             if (currentInput == "clear" || currentInput == "cls") {
                 buffer.clear();

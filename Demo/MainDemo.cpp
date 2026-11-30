@@ -227,6 +227,5 @@ int main() {
     wm.AddWindow(start);
     wm.AddWindow(startalert);
     wm.Run();
-    wm.exit(1);
     return 0;
 }

@@ -22,6 +22,5 @@ int main() {
     wm.SetStartMenu(start);
     wm.AddWindow(start);
     wm.Run();
-    wm.exit(1);
     return 0;
 }

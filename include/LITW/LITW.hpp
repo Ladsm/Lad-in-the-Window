@@ -1,9 +1,9 @@
 #pragma once
 #define LITW
-#define LITWVERSIONMAJOR 1
-#define LITWVERSIONMINOR 9
-#define LITWVERSIONPATCH 9
-#define LITWVERSION_STRING "1.9.9"
+#define LITWVERSIONMAJOR 2
+#define LITWVERSIONMINOR 0
+#define LITWVERSIONPATCH 0
+#define LITWVERSION_STRING "2.0.0"
 #include <LITW/Window.hpp>
 #include <LITW/Widget.hpp>
 #include <LITW/Palette.hpp>

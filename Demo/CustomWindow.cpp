@@ -13,6 +13,5 @@ public:
 int main() {
     wm.AddWindow(litw::makeSharedWindow<TextWindow>("Hello World", "Hello World"));
     wm.Run();
-    wm.exit(1);
     return 0;
 }

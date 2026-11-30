@@ -34,8 +34,6 @@ namespace litw {
             buffer << "\033[0m";
         }
 
-
-
         int VerticalSeparator::GetWidth() const {
             return 1;
         }

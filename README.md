@@ -1,9 +1,9 @@
 <div align="center">
 	<img src="./images/LITWLogo.png" width="150" height="150" alt="LITW Logo">
-	<h1>Lad In The Window (LITW)<h5>Version: 1.9.9</h5></h1>
+	<h1>Lad In The Window (LITW)<h5>Version: 2.0.0</h5></h1>
 	<p><strong>A TUI that looks like a GUI.</strong></p>
 	<h2>Demo</h2>
-	<img src="./images/LITWDemo.png" alt="Demo Image" width="45%">
+	<img src="./images/LITWWindows.png" alt="Demo Image" width="45%">
 	<img src="./images/LITWDemo.gif" alt="Demo Gif" width="45%">
 </div>
 
@@ -72,6 +72,25 @@ cmake --build . --config Release
 |                                   | Tab                            | Scroll up                     |
 
 </div>
+
+### Example
+
+##### Hello World
+
+```cpp
+#include <LITW/LITW.hpp>
+
+int main() {
+    litw::WindowManager wm;
+    auto win = litw::makeSharedWindow<litw::Window>("Hello World", 30, 10);
+    win->Add<litw::Label>(2, 2, "Hello World");
+    wm.AddWindow(win);
+    wm.Run();
+    return 0;
+}
+```
+<img src="./images/HelloWorld.png" alt="Hello World" width="25%" height="25%">
+
 
 #### Projects That Use LITW
 

@@ -15,7 +15,7 @@ namespace litw {
         label = l;
         this->focusable = true;
     }
-    int Toggle::GetWidth() const { return (int)label.length() + 8; }
+    int Toggle::GetWidth() const { return static_cast<int>(label.length()) + 8; }
     int Toggle::GetHeight() const { return 1; }
     void Toggle::Draw(std::ostream& buffer, int px, int py) {
         std::string body = parent->Palette.Body;
@@ -28,9 +28,9 @@ namespace litw {
         buffer << body;
     }
     void Toggle::HandleInput(InputType input) {
-            if (input == InputType::Enter) {
-                value = !value;
-            }
+        if (input == InputType::Enter) {
+            value = !value;
+        }
     }
 
 }

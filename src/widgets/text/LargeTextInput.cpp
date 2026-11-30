@@ -63,7 +63,7 @@ namespace litw {
         bool expectingTypeName = false;
 
         for (int col = 0; col < width; ++col) {
-            if (col >= (int)line.size()) {
+            if (col >= static_cast<int>(line.size())) {
                 buffer << " ";
                 continue;
             }
@@ -71,8 +71,8 @@ namespace litw {
 
             if (inMultiLineComment) {
                 int end = col;
-                while (end < (int)line.size()) {
-                    if (end + 1 < (int)line.size() && line[end] == '*' && line[end + 1] == '/') {
+                while (end < static_cast<int>(line.size())) {
+                    if (end + 1 < static_cast<int>(line.size()) && line[end] == '*' && line[end + 1] == '/') {
                         end += 2;
                         inMultiLineComment = false;
                         break;
@@ -85,18 +85,18 @@ namespace litw {
                 lastToken = "";
                 expectingTypeName = false;
             }
-            else if (col + 1 < (int)line.size() && line[col] == '/' && line[col + 1] == '/') {
+            else if (col + 1 < static_cast<int>(line.size()) && line[col] == '/' && line[col + 1] == '/') {
                 buffer << commentColor << line.substr(col) << bg;
                 col = width - 1;
                 highlighted = true;
                 lastToken = "";
                 expectingTypeName = false;
             }
-            else if (col + 1 < (int)line.size() && line[col] == '/' && line[col + 1] == '*') {
+            else if (col + 1 < static_cast<int>(line.size()) && line[col] == '/' && line[col + 1] == '*') {
                 inMultiLineComment = true;
                 int end = col + 2;
-                while (end < (int)line.size()) {
-                    if (end + 1 < (int)line.size() && line[end] == '*' && line[end + 1] == '/') {
+                while (end < static_cast<int>(line.size())) {
+                    if (end + 1 < static_cast<int>(line.size()) && line[end] == '*' && line[end + 1] == '/') {
                         end += 2;
                         inMultiLineComment = false;
                         break;
@@ -112,11 +112,11 @@ namespace litw {
             else if (line[col] == '"' || line[col] == '\'') {
                 char quote = line[col];
                 int end = col + 1;
-                while (end < (int)line.size() && line[end] != quote) {
-                    if (line[end] == '\\' && end + 1 < (int)line.size()) end++;
+                while (end < static_cast<int>(line.size()) && line[end] != quote) {
+                    if (line[end] == '\\' && end + 1 < static_cast<int>(line.size())) end++;
                     end++;
                 }
-                if (end < (int)line.size()) end++;
+                if (end < static_cast<int>(line.size())) end++;
                 buffer << strColor << line.substr(col, end - col) << bg;
                 col = end - 1;
                 highlighted = true;
@@ -125,14 +125,14 @@ namespace litw {
             }
             else if (line[col] == '#') {
                 int end = col + 1;
-                while (end < (int)line.size() && (isalnum((unsigned char)line[end]) || line[end] == '_')) end++;
+                while (end < static_cast<int>(line.size()) && (isalnum((unsigned char)line[end]) || line[end] == '_')) end++;
                 buffer << preColor << line.substr(col, end - col) << bg;
                 col = end - 1;
                 highlighted = true;
                 lastToken = "";
                 expectingTypeName = false;
             }
-            else if (col + 1 < (int)line.size()) {
+            else if (col + 1 < static_cast<int>(line.size())) {
                 std::string duo = line.substr(col, 2);
                 if (duo == "<<" || duo == ">>" || duo == "::" || duo == "->" || duo == "==" || duo == "!=" || duo == "<=" || duo == ">=") {
                     buffer << opColor << duo << bg;
@@ -154,12 +154,12 @@ namespace litw {
 
             if (!highlighted && isdigit((unsigned char)line[col]) && (col == 0 || !isalnum((unsigned char)line[col - 1]))) {
                 int end = col;
-                if (line[col] == '0' && col + 1 < (int)line.size() && (line[col + 1] == 'x' || line[col + 1] == 'X')) {
+                if (line[col] == '0' && col + 1 < static_cast<int>(line.size()) && (line[col + 1] == 'x' || line[col + 1] == 'X')) {
                     end += 2;
-                    while (end < (int)line.size() && isxdigit((unsigned char)line[end])) end++;
+                    while (end < static_cast<int>(line.size()) && isxdigit((unsigned char)line[end])) end++;
                 }
                 else {
-                    while (end < (int)line.size() && (isdigit((unsigned char)line[end]) || line[end] == '.' || line[end] == 'f' || line[end] == 'U' || line[end] == 'L')) end++;
+                    while (end < static_cast<int>(line.size()) && (isdigit((unsigned char)line[end]) || line[end] == '.' || line[end] == 'f' || line[end] == 'U' || line[end] == 'L')) end++;
                 }
                 buffer << numColor << line.substr(col, end - col) << bg;
                 col = end - 1;
@@ -171,7 +171,7 @@ namespace litw {
             if (!highlighted && (isalpha((unsigned char)line[col]) || line[col] == '_')) {
                 int start = col;
                 int end = col;
-                while (end < (int)line.size() && (isalnum((unsigned char)line[end]) || line[end] == '_')) {
+                while (end < static_cast<int>(line.size()) && (isalnum((unsigned char)line[end]) || line[end] == '_')) {
                     end++;
                 }
                 std::string identifier = line.substr(start, end - start);
@@ -180,7 +180,7 @@ namespace litw {
                 bool isTy = std::find(types.begin(), types.end(), identifier) != types.end();
 
                 if (expectingTypeName) {
-                    knownTypes.insert(identifier);
+                    types.insert(identifier);
                     buffer << customType << identifier << bg;
                     lastToken = identifier;
                     expectingTypeName = false;
@@ -198,16 +198,16 @@ namespace litw {
                     buffer << typeColor << identifier << bg;
                     lastToken = identifier;
                 }
-                else if (end < (int)line.size() && line[end] == '(') {
+                else if (end < static_cast<int>(line.size()) && line[end] == '(') {
                     buffer << funcColor << identifier << bg;
                     lastToken = "";
                 }
-                else if (knownTypes.find(identifier) != knownTypes.end()) {
+                else if (types.find(identifier) != types.end()) {
                     buffer << customType << identifier << bg;
                     lastToken = identifier;
                 }
                 else {
-                    if (knownTypes.find(lastToken) != knownTypes.end() || std::find(types.begin(), types.end(), lastToken) != types.end()) {
+                    if (types.find(lastToken) != types.end() || std::find(types.begin(), types.end(), lastToken) != types.end()) {
                         knownVariables.insert(identifier);
                         lastToken = "";
                     }
@@ -350,7 +350,7 @@ namespace litw {
             case '^': {
                 const std::string& line = (*lines)[cursorY];
                 cursorX = 0;
-                while (cursorX < (int)line.size() && (line[cursorX] == ' ' || line[cursorX] == '\t')) {
+                while (cursorX < static_cast<int>(line.size()) && (line[cursorX] == ' ' || line[cursorX] == '\t')) {
                     cursorX++;
                 }
                 return;
@@ -370,10 +370,10 @@ namespace litw {
                 return;
             case 'w': {
                 const std::string& line = (*lines)[cursorY];
-                while (cursorX < (int)line.size() && !isalnum(line[cursorX]) && line[cursorX] != '_') cursorX++;
-                while (cursorX < (int)line.size() && (isalnum(line[cursorX]) || line[cursorX] == '_')) cursorX++;
-                while (cursorX < (int)line.size() && line[cursorX] == ' ') cursorX++;
-                if (cursorX >= (int)line.size() && cursorY < (int)lines->size() - 1) {
+                while (cursorX < static_cast<int>(line.size()) && !isalnum(line[cursorX]) && line[cursorX] != '_') cursorX++;
+                while (cursorX < static_cast<int>(line.size()) && (isalnum(line[cursorX]) || line[cursorX] == '_')) cursorX++;
+                while (cursorX < static_cast<int>(line.size()) && line[cursorX] == ' ') cursorX++;
+                if (cursorX >= static_cast<int>(line.size()) && cursorY < (int)lines->size() - 1) {
                     cursorY++;
                     cursorX = 0;
                 }
@@ -432,9 +432,9 @@ namespace litw {
                 for (int y = startY; y <= endY; ++y) {
                     const std::string& line = (*lines)[y];
                     int selStart = (y == startY) ? startX : 0;
-                    int selEnd = (y == endY) ? std::min(endX + 1, (int)line.size()) : (int)line.size();
+                    int selEnd = (y == endY) ? std::min(endX + 1, static_cast<int>(line.size())) : static_cast<int>(line.size());
 
-                    if (selStart < (int)line.size()) {
+                    if (selStart < static_cast<int>(line.size())) {
                         selectedText += line.substr(selStart, selEnd - selStart);
                     }
                     if (y < endY) selectedText += "\n";
@@ -448,9 +448,9 @@ namespace litw {
                 for (int y = startY; y <= endY; ++y) {
                     const std::string& line = (*lines)[y];
                     int selStart = (y == startY) ? startX : 0;
-                    int selEnd = (y == endY) ? std::min(endX + 1, (int)line.size()) : (int)line.size();
+                    int selEnd = (y == endY) ? std::min(endX + 1, static_cast<int>(line.size())) : static_cast<int>(line.size());
 
-                    if (selStart < (int)line.size()) {
+                    if (selStart < static_cast<int>(line.size())) {
                         selectedText += line.substr(selStart, selEnd - selStart);
                     }
                     if (y < endY) selectedText += "\n";
@@ -459,8 +459,8 @@ namespace litw {
 
                 if (startY == endY) {
                     std::string& line = (*lines)[startY];
-                    int deleteLen = std::min(endX + 1, (int)line.size()) - startX;
-                    if (startX < (int)line.size() && deleteLen > 0) {
+                    int deleteLen = std::min(endX + 1, static_cast<int>(line.size())) - startX;
+                    if (startX < static_cast<int>(line.size()) && deleteLen > 0) {
                         line.erase(startX, deleteLen);
                     }
                 }

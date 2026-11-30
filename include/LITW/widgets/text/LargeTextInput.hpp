@@ -29,8 +29,8 @@ namespace litw {
         std::string activeSnippetPreview = "";
         std::unordered_map<std::string, std::string> snippets;
         std::vector<std::string> keywords;
-        std::vector<std::string> types;
         std::vector<std::string>* lines;
+        std::unordered_set<std::string> types;
         int cursorX = 0;
         int cursorY = 0;
         int scroll = 0;
@@ -45,11 +45,6 @@ namespace litw {
         int snippetPreviewCol = -1;
         Mode mode = COMMAND;
         std::unordered_set<std::string> knownVariables;
-        std::unordered_set<std::string> knownTypes = {
-            "int", "void", "bool", "char", "double", "float", "long", "short",
-            "auto", "uint8_t", "uint16_t", "uint32_t", "uint64_t", "int32_t",
-            "int64_t", "string", "vector", "size_t"
-        };
         LargeTextInput(int x, int y, int h, int w, std::vector<std::string>* target, bool hi);
         LargeTextInput(int h, int w, std::vector<std::string>* target, bool hi);
         int GetWidth() const override;

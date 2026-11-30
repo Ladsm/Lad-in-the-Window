@@ -16,7 +16,7 @@ namespace litw {
         this->focusable = false;
     }
     int Label::GetWidth() const {
-        return (int)text.length();
+        return static_cast<int>(text.length());
     }
     int Label::GetHeight() const {
         return 1;

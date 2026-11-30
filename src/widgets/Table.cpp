@@ -29,11 +29,11 @@ namespace litw {
     int Table::GetWidth() const {
         int total = 0;
         for (auto w : colWidths) total += w;
-        total += (int)colWidths.size() + 1;
+        total += static_cast<int>(colWidths.size()); + 1;
         return total;
     }
     int Table::GetHeight() const {
-        return 4 + (int)rows.size();
+        return 4 + static_cast<int>(rows.size());
     }
 
     void Table::DrawLine(std::ostream& buf, int xPos, int yPos, const char* left, const char* mid, const char* right, const char* fill) {
