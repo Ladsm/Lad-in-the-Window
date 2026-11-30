@@ -44,7 +44,7 @@ class README : public litw::Window {
         "---------------------------------------------------",
         "Hello, Ladsm here.",
         "This program is a demo of the Lad in the Window TUI",
-        "framework. This TUI is made to look like",
+        "framework. This TUI, is made to look like",
         "a GUI."
     };
 public:

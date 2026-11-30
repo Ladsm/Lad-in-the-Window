@@ -2,8 +2,8 @@
 #define LITW
 #define LITWVERSIONMAJOR 1
 #define LITWVERSIONMINOR 9
-#define LITWVERSIONPATCH 8
-#define LITWVERSION_STRING "1.9.8"
+#define LITWVERSIONPATCH 9
+#define LITWVERSION_STRING "1.9.9"
 #include <LITW/Window.hpp>
 #include <LITW/Widget.hpp>
 #include <LITW/Palette.hpp>

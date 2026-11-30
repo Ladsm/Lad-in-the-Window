@@ -1,6 +1,6 @@
 #pragma once
 namespace litw {
-
+    const int mouse_exiter_raw_code = 42069;
     enum class InputType {
         None,
         ArrowUp,

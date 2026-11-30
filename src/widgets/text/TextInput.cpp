@@ -25,7 +25,7 @@ namespace litw {
     void TextInput::HandleRawInput() {
         if (!target) return;
         int ch = readKey();
-        if (ch == 13) {
+        if (ch == 13 || ch == mouse_exiter_raw_code) {
             isWriting = false;
             return;
         }

@@ -59,31 +59,6 @@ namespace litw {
         std::string opColor = "\033[38;2;212;212;212m";
         std::string varColor = "\033[38;2;156;220;254m";
         std::string commentColor = "\033[38;2;106;153;85m";
-
-        std::vector<std::string> keywords = {
-            "const", "static", "volatile", "mutable", "nullptr", "constexpr", "inline",
-            "class", "struct", "union", "enum", "public", "private", "protected", "virtual",
-            "override", "final", "friend", "explicit", "this", "operator", "typename", "template",
-            "if", "else", "switch", "case", "default", "return", "for", "while", "do",
-            "break", "continue", "goto", "try", "catch", "throw", "noexcept",
-            "and", "or", "not", "new", "delete", "sizeof", "decltype", "typeid",
-            "static_cast", "dynamic_cast", "const_cast", "reinterpret_cast",
-            "using", "namespace", "import", "export", "module", "std", "true", "false"
-        };
-
-        std::vector<std::string> types = {
-            "void", "std::nullptr_t", "bool", "char", "wchar_t",
-            "char16_t", "char32_t", "short", "int",
-            "long", "float", "double", "signed", "unsigned",
-            "int8_t", "int16_t", "int32_t", "int64_t",
-            "uint8_t", "uint16_t", "uint32_t", "uint64_t",
-            "int_least8_t", "int_least16_t", "int_least32_t", "int_least64_t",
-            "uint_least8_t", "uint_least16_t", "uint_least32_t", "uint_least64_t",
-            "int_fast8_t", "int_fast16_t", "int_fast32_t", "int_fast64_t",
-            "uint_fast8_t", "uint_fast16_t", "uint_fast32_t", "uint_fast64_t",
-            "intmax_t", "uintmax_t", "size_t", "string", "vector"
-        };
-
         std::string lastToken = "";
         bool expectingTypeName = false;
 
@@ -304,7 +279,10 @@ namespace litw {
         bool isDown = (key == 1080 || key == 1066);
         bool isRight = (key == 1077 || key == 1067);
         bool isLeft = (key == 1075 || key == 1068);
-
+        if (key == mouse_exiter_raw_code) {
+            isWriting = false;
+            return;
+        }
         if (isLeft) {
             if (cursorX > 0) {
                 cursorX--;
@@ -833,6 +811,31 @@ namespace litw {
         }
     }
     void LargeTextInput::createCppSnippets() {
+
+        keywords = {
+            "const", "static", "volatile", "mutable", "nullptr", "constexpr", "inline",
+            "class", "struct", "union", "enum", "public", "private", "protected", "virtual",
+            "override", "final", "friend", "explicit", "this", "operator", "typename", "template",
+            "if", "else", "switch", "case", "default", "return", "for", "while", "do",
+            "break", "continue", "goto", "try", "catch", "throw", "noexcept",
+            "and", "or", "not", "new", "delete", "sizeof", "decltype", "typeid",
+            "static_cast", "dynamic_cast", "const_cast", "reinterpret_cast",
+            "using", "namespace", "import", "export", "module", "std", "true", "false", "auto"
+        };
+
+        types = {
+            "void", "std::nullptr_t", "bool", "char", "wchar_t",
+            "char16_t", "char32_t", "short", "int",
+            "long", "float", "double", "signed", "unsigned",
+            "int8_t", "int16_t", "int32_t", "int64_t",
+            "uint8_t", "uint16_t", "uint32_t", "uint64_t",
+            "int_least8_t", "int_least16_t", "int_least32_t", "int_least64_t",
+            "uint_least8_t", "uint_least16_t", "uint_least32_t", "uint_least64_t",
+            "int_fast8_t", "int_fast16_t", "int_fast32_t", "int_fast64_t",
+            "uint_fast8_t", "uint_fast16_t", "uint_fast32_t", "uint_fast64_t",
+            "intmax_t", "uintmax_t", "size_t", "string", "vector"
+        };
+
         RegisterSnippet("for", "for (int i = 0; i < $1; ++i) {\n    \n}");
         RegisterSnippet("if", "if ($1) {\n    \n}");
         RegisterSnippet("elseif", "else if ($1) {\n    \n}");
@@ -842,14 +845,14 @@ namespace litw {
         RegisterSnippet("switch", "switch ($1) {\n    default:\n    break;\n}");
 
         RegisterSnippet("std", "std::$1");
-        RegisterSnippet("class", "class $1 {\npublic:\n    \n};");
-        RegisterSnippet("struct", "struct $1 {\nprivate:\n    \n};");
+        RegisterSnippet("class", "class $1 {\nprivate:\n    \npublic:\n    \n};");
+        RegisterSnippet("struct", "struct $1 {\npublic:\n    \nprivate:\n    \n};");
         RegisterSnippet("enum", "enum class $1 {\n    \n};");
         RegisterSnippet("templ", "template <typename $1>");
         RegisterSnippet("namespace", "namespace $1 {\n\n}");
         RegisterSnippet("using", "using $1 = ;");
 
-        RegisterSnippet("bool", "bool $1 = true;");
+        RegisterSnippet("bool", "bool $1 = false;");
         RegisterSnippet("int", "int $1 = 0;");
         RegisterSnippet("size", "size_t $1 = 0;");
         RegisterSnippet("float", "float $1 = 0;");
@@ -867,6 +870,7 @@ namespace litw {
         RegisterSnippet("#def", "#define $1");
         RegisterSnippet("#inc", "#include $1");
         RegisterSnippet("#ifdef", "#ifdef $1\n\n#endif");
+        RegisterSnippet("#ifndef", "#ifndef $1\n\n#endif");
     }
 
 }

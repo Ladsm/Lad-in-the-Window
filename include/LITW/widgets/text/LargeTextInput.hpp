@@ -28,6 +28,8 @@ namespace litw {
         };
         std::string activeSnippetPreview = "";
         std::unordered_map<std::string, std::string> snippets;
+        std::vector<std::string> keywords;
+        std::vector<std::string> types;
         std::vector<std::string>* lines;
         int cursorX = 0;
         int cursorY = 0;

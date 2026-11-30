@@ -1,4 +1,5 @@
 #include <iostream>
+#include <chrono>
 #include <LITW/userinput.hpp>
 #if defined(_WIN32)
 #include <conio.h>
@@ -257,12 +258,44 @@ namespace litw {
     }
 #if defined(_WIN32)
     int readKey() {
-        int ch = _getch();
-        if (ch == 0 || ch == 224) {
-            int ch2 = _getch();
-            return 1000 + ch2;
+        HANDLE hIn = GetStdHandle(STD_INPUT_HANDLE);
+        DWORD originalMode = 0;
+        if (GetConsoleMode(hIn, &originalMode)) {
+            DWORD mode = originalMode;
+            mode &= ~(ENABLE_LINE_INPUT | ENABLE_ECHO_INPUT | ENABLE_QUICK_EDIT_MODE);
+            mode |= ENABLE_WINDOW_INPUT | ENABLE_MOUSE_INPUT | ENABLE_EXTENDED_FLAGS;
+            SetConsoleMode(hIn, mode);
         }
-        return ch;
+        INPUT_RECORD ir;
+        DWORD read = 0;
+        while (true) {
+            if (!ReadConsoleInput(hIn, &ir, 1, &read)) {
+                int ch = _getch();
+                if (ch == 0 || ch == 224) return 1000 + _getch();
+                return ch;
+            }
+            if (ir.EventType == KEY_EVENT && ir.Event.KeyEvent.bKeyDown) {
+                auto& ke = ir.Event.KeyEvent;
+                switch (ke.wVirtualKeyCode) {
+                case VK_UP:    return 1072;
+                case VK_DOWN:  return 1080;
+                case VK_RIGHT: return 1077;
+                case VK_LEFT:  return 1075;
+                }
+                if (ke.uChar.AsciiChar != 0) {
+                    return static_cast<unsigned char>(ke.uChar.AsciiChar);
+                }
+                return 1000 + ke.wVirtualScanCode;
+            }
+            else if (ir.EventType == MOUSE_EVENT) {
+                auto& me = ir.Event.MouseEvent;
+                g_mouseX = me.dwMousePosition.X;
+                g_mouseY = me.dwMousePosition.Y;
+                if (me.dwEventFlags == 0 && me.dwButtonState != 0) {
+                    return mouse_exiter_raw_code;
+                }
+            }
+        }
     }
 #else
     int readKey() {
@@ -270,16 +303,47 @@ namespace litw {
         tcgetattr(STDIN_FILENO, &oldt);
         newt = oldt;
         newt.c_lflag &= ~(ICANON | ECHO);
+        newt.c_iflag &= ~(IXON | ICRNL);
         tcsetattr(STDIN_FILENO, TCSANOW, &newt);
+        std::cout << "\033[?1002h\033[?1006h" << std::flush;
+        int result = 0;
         int ch = getchar();
         if (ch == 27) {
-            if (getchar() == '[') {
-                ch = 1000 + getchar();
+            int n1 = getchar();
+            if (n1 == '[') {
+                int n2 = getchar();
+                if (n2 == '<') {
+                    int cb = 0, cx = 0, cy = 0, c = 0;
+                    while ((c = getchar()) >= '0' && c <= '9') cb = cb * 10 + (c - '0');
+                    if (c == ';') {
+                        while ((c = getchar()) >= '0' && c <= '9') cx = cx * 10 + (c - '0');
+                    }
+                    if (c == ';') {
+                        while ((c = getchar()) >= '0' && c <= '9') cy = cy * 10 + (c - '0');
+                    }
+                    while (c != 'M' && c != 'm' && c != EOF) c = getchar();
+                    g_mouseX = cx > 0 ? cx - 1 : 0;
+                    g_mouseY = cy > 0 ? cy - 1 : 0;
+                    if (c == 'M') {
+                        g_mouseX = cx > 0 ? cx - 1 : 0;
+                        g_mouseY = cy > 0 ? cy - 1 : 0;
+                        result = mouse_exiter_raw_code;
+                    }
+                }
+                else {
+                    result = 1000 + n2;
+                }
+            }
+            else {
+                result = 27;
             }
         }
+        else {
+            result = ch;
+        }
+
         tcsetattr(STDIN_FILENO, TCSANOW, &oldt);
-        return ch;
+        return result;
     }
 #endif
-
 }
